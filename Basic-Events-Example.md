@@ -1,5 +1,5 @@
-This is a test
 
+```python
     #
     # Register callback and subscribe
     #
@@ -17,3 +17,4 @@ This is a test
 
     # Register the callback with the client
     client.add_event_callback(EVENT_TOPIC, MyEventCallback())
+```
