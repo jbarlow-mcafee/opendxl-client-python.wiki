@@ -15,47 +15,47 @@ Common use cases that leverage event subscriber integrations include:
 
   For example, a security product detects that a particular endpoint is sending data to a known “command and control”      target and as a reaction sends an event to the DXL fabric. A client listening for the particular event initiates an   orchestration work flow that triggers a remediation process utilizing other products available on the fabric.
 
-Service invoker
+### Service invoker
 
-A client that invokes methods on services registered on the DXL fabric. The client actively requests information from the service (one-to-one communication mode).
+  A client that invokes methods on services registered on the DXL fabric. The client actively requests information from the service (one-to-one communication mode).
 
 Common use cases that leverage service invocation integrations include:
 
-Data Collection
+* Data Collection
 
-Security services are invoked over the DXL fabric to query information in real-time (running-processes, etc.) or for forensics-based analysis.
+  Security services are invoked over the DXL fabric to query information in real-time (running-processes, etc.) or for forensics-based analysis.
 
-Orchestration
+* Orchestration
 
-As part of an orchestration work flow various security services are invoked for the purpose of data collection, analytics, and remediation.
+  As part of an orchestration work flow various security services are invoked for the purpose of data collection, analytics, and remediation.
 
-Providers
+## Providers
 Providers distribute information to the DXL fabric via its multiple communication models.
 
-Event publisher
+### Event publisher
 
 A client that periodically publishes events to specific topics on the DXL fabric (one-to-many communication mode). These events will be delivered to consumers that are currently subscribed to those topics.
 
 Common use cases that leverage event publisher integrations include:
 
-Threat Events
+* Threat Events
 
-Events are sent to the fabric to indicate the presence of a threat. For example, malware is detected on a particular endpoint.
+  Events are sent to the fabric to indicate the presence of a threat. For example, malware is detected on a particular endpoint.
 
-Informational Events
+* Informational Events
 
-Events are sent to the fabric to announce a particular piece of information. For example, a new vulnerability has been published, a user logged into a system, etc.
+  Events are sent to the fabric to announce a particular piece of information. For example, a new vulnerability has been published, a user logged into a system, etc.
 
-Service providers
+## Service providers
 
 A client that registers a service with the DXL fabric. A service is comprised of one or more methods that are exposed via corresponding topics. These service methods will be invoked by clients by sending a request message to a topic associated with a service-method. Once received, the service replies by sending a response message over the fabric back to the invoking client (one-to-one communication mode).
 
 Common service integration models include:
 
-Native service
+* Native service
 
-A service is developed with a native DXL fabric integration. For example McAfee Threat Intelligence Exchange (TIE) natively supports communication with DXL fabrics.
+  A service is developed with a native DXL fabric integration. For example McAfee Threat Intelligence Exchange (TIE) natively supports communication with DXL fabrics.
 
-Wrapped service
+* Wrapped service
 
-A DXL service wrapper is created that delegates invocations to an existing service’s API/SDK. For example, a security service that exposes a REST-based API can be easily wrapped by a DXL service wrapper to provides its functionality on the DXL fabric.
+  A DXL service wrapper is created that delegates invocations to an existing service’s API/SDK. For example, a security service that exposes a REST-based API can be easily wrapped by a DXL service wrapper to provides its functionality on the DXL fabric.
