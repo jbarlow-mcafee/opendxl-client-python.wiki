@@ -2,7 +2,7 @@
 
 ## Documentation
 
-See the right side bar for an overview of the Data Exchange Layer (DXL), the Open DXL Python client, and examples.
+See the navigation bar on the right for an overview of the Data Exchange Layer (DXL), the Open DXL Python client, and examples.
 
 ## Installation
 
