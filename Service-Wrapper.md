@@ -1,84 +1,162 @@
 This sample demonstrates how simple it is to wrap an existing service and expose it on the DXL fabric.
 
-In this particular case, the [OpenWeatherMap](http://openweathermap.org/) “current weather” data is exposed as a DXL service. This service wrapper delegates to the [OpenWeatherMap REST API](http://openweathermap.org/api) 
+In this particular case, the [OpenWeatherMap](http://openweathermap.org/) “current weather” data is exposed as a DXL service. This service wrapper delegates to the [OpenWeatherMap REST API](http://openweathermap.org/api).
 
 The code for the sample is broken into two main sections.
 
-### Register Callback to Receive Events
+### Service Wrapper
 
-The first section is responsible for registering an `EventCallback` for a specific topic. The `add_event_callback()` method by default will also subscribe to the topic.
-
-```python
-#
-# Register callback and subscribe
-#
-
-# Create and add event listener
-class MyEventCallback(EventCallback):
-    def on_event(self, event):
-        with event_count_condition:
-            # Print the payload for the received event
-            print "Received event: " + event.payload.decode()
-            # Increment the count
-            event_count[0] += 1
-            # Notify that the count was increment
-            event_count_condition.notify_all()
-
-# Register the callback with the client
-client.add_event_callback(EVENT_TOPIC, MyEventCallback())
-```
-
-### Send Events
-
-The second section sends a set amount of Event messages via the `send_event()` method of the `DxlClient`.
-
-It then waits for all of the events to be received by the `EventCallback` that was previously registered.
+The majority of code for the service wrapper is shown below:
 
 ```python
-#
-# Send events
-#
+# The OpenWeatherMap "Current Weather" URL (see http://openweathermap.org/current)
+CURRENT_WEATHER_URL = "http://api.openweathermap.org/data/2.5/weather?{0}&APPID={1}"
 
-# Record the start time
-start = time.time()
+# The "current weather" topic
+SERVICE_CURRENT_WEATHER_TOPIC = "/openweathermap/service/openweathermap/current"
 
-# Loop and send the events
-for event_id in range(TOTAL_EVENTS):
-    # Create the event
-    event = Event(EVENT_TOPIC)
-    # Set the payload
-    event.payload = str(event_id).encode()
-    # Send the event
-    client.send_event(event)
+# Create the client
+with DxlClient(config) as client:
 
-# Wait until all events have been received
-with event_count_condition:
-    while event_count[0] < TOTAL_EVENTS:
-        event_count_condition.wait()
+    # Connect to the fabric
+    client.connect()
 
-# Print the elapsed time
-print "Elapsed time (ms): " + str((time.time() - start) * 1000)
+    #
+    # Register the service
+    #
+
+    # Create "Current Weather" incoming request callback
+    class CurrentWeatherCallback(RequestCallback):
+        def on_request(self, request):
+            try:
+                # Extract information from request
+                query = request.payload.decode()
+                logger.info("Service received request payload: " + query)
+
+                # Send HTTP request to OpenWeatherMap
+                req = urllib2.Request(
+                    CURRENT_WEATHER_URL.format(query, API_KEY), None,
+                    {'Content-Type': 'text/json'})
+                f = urllib2.urlopen(req)
+                weather_response = f.read()
+                f.close()
+
+                # Create the response message
+                response = Response(request)
+                # Populate the response payload
+                response.payload = weather_response.encode()
+                # Send the response
+                client.send_response(response)
+
+            except Exception as ex:
+                print str(ex)
+                # Send error response
+                client.send_response(ErrorResponse(request, error_message=str(ex).encode()))
+
+    # Create service registration object
+    info = ServiceRegistrationInfo(client, SERVICE_NAME)
+
+    # Add a topic for the service to respond to
+    info.add_topic(SERVICE_CURRENT_WEATHER_TOPIC, CurrentWeatherCallback())
+
+    # Register the service with the fabric (wait up to 10 seconds for registration to complete)
+    client.register_service_sync(info, 10)
+
+    logger.info("Weather service is running...")
+
+    # Wait forever
+    while True:
+        time.sleep(60)
 ```
+
+The service wrapper registers a `RequestCallback` that will be invoked when "current weather" query `Request` messages are received.
+
+The actual query (which can be weather by zip code, location, city, etc.) is extracted from the `Request` message's `payload` attribute.
+
+The [OpenWeatherMap REST API](http://openweathermap.org/api) is invoked via HTTP with the query that was received in the DXL request message's `payload`.
+
+A DXL `Response` message is created with a `payload` containing the result of invoking the [OpenWeatherMap REST API](http://openweathermap.org/api) and sent back to the invoking DXL client via the `send_response()` method of the `DxlClient` instance.
+
+### Service Invoker
+
+The following sample shows how the service shown above can be invoked over DXL.
+
+```python
+# The "current weather" topic
+SERVICE_CURRENT_WEATHER_TOPIC = "/openweathermap/service/openweathermap/current"
+
+# Create the "Current Weather" request
+req = Request(SERVICE_CURRENT_WEATHER_TOPIC)
+# Populate the request payload
+# Examples include:
+#   By ZIP code: zip=97140,us
+#   By geographic coordinates: lat=35&lon=139
+#   By city name: q=London,uk
+req.payload = "zip=97140,us".encode()
+
+# Send the request and wait for a response (synchronous)
+res = client.sync_request(req)
+
+# Extract information from the response (if an error did not occur)
+if res.message_type != Message.MESSAGE_TYPE_ERROR:
+    response_dict = json.loads(res.payload.decode())
+    print "Client received response payload: \n" + \
+      json.dumps(response_dict, sort_keys=True, indent=4, separators=(',', ': '))
+else:
+    logger.error("Error: " + res.error_message + " (" + str(res.error_code) + ")")
+```
+
+A DXL `Request` message is created and its `payload` is set to the query (zip code, location, city, etc.) to perform against the [OpenWeatherMap REST API](http://openweathermap.org/api).
+
+A synchronous request is sent to the DXL service via the `sync_request()` method of the `DxlClient` instance.
+
+The results of the query are extracted from the `Response` that was received and displayed.
 
 ### Output
 
-The output should appear similar to the following:
+The output should appear similar to the following (query for the current weather for zip code 97140):
 
 ```python
-Received event: 0
-Received event: 1
-Received event: 2
-Received event: 3
-Received event: 4
-Received event: 5
-
-...
-
-Received event: 994
-Received event: 995
-Received event: 996
-Received event: 997
-Received event: 998
-Received event: 999
-Elapsed time (ms): 441.999912262
+Client received response payload:
+{
+    "base": "stations",
+    "clouds": {
+        "all": 0
+    },
+    "cod": 200,
+    "coord": {
+        "lat": 45.36,
+        "lon": -122.84
+    },
+    "dt": 1476216689,
+    "id": 5751632,
+    "main": {
+        "grnd_level": 1010.59,
+        "humidity": 66,
+        "pressure": 1010.59,
+        "sea_level": 1034.15,
+        "temp": 287.158,
+        "temp_max": 287.158,
+        "temp_min": 287.158
+    },
+    "name": "Sherwood",
+    "sys": {
+        "country": "US",
+        "message": 0.171,
+        "sunrise": 1476195849,
+        "sunset": 1476235829
+    },
+    "weather": [
+        {
+            "description": "clear sky",
+            "icon": "01d",
+            "id": 800,
+            "main": "Clear"
+        }
+    ],
+    "wind": {
+        "deg": 83.0013,
+        "speed": 3.1
+    }
+}
 ```
