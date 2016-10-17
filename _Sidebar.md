@@ -9,7 +9,7 @@
 **Python Client**
 
 * [[What can you do with the Open DXL Python Client?]]
-* Download [Latest Release](https://github.com/opendxl/opendxl-client-python/releases/latest)
+* [Latest Release](https://github.com/opendxl/opendxl-client-python/releases/latest)
 
 **Python Client Examples**
 
