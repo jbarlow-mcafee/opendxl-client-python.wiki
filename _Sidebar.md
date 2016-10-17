@@ -1,10 +1,14 @@
 [[Home]]
 
-**Overview**
+**DXL Overview**
 * [[Data Exchange Layer (DXL) Overview]]
 * [[Architecture|Data Exchange Layer Architecture]]
 * [[Features|Data Exchange Layer Features]]
 * [[Integration Types|Data Exchange Layer Integration Types]]
+
+**Open DXL Python Client**
+
+* [[What can you do with OpenDXL?]]
 
 **Examples**
 * Basic
