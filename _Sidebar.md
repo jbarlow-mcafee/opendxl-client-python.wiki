@@ -10,7 +10,7 @@
 
 * [[What can you do with the Open DXL Python Client?]]
 
-**Examples**
+**Python Client Examples**
 
 * Basic
   * [[Basic Events Example]]
