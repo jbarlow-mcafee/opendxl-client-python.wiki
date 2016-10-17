@@ -1,6 +1,10 @@
 This sample demonstrates how to register a callback to receive `Event` messages from the DXL fabric. Once the the callback is registered, the sample sends a set number of `Event` messages to the fabric and waits for them all to be received by the callback.
 
-To run this sample execute the `sample\basic\event_example.py` script as follows:
+The code for the sample is broken into two main sections.
+
+### Register Callback to Receive Events
+
+The first section is responsible for registering an `EventCallback` for a specific topic. The `add_event_callback()` method by default will also subscribe to the topic.
 
 ```python
 #
