@@ -9,10 +9,12 @@
 **Open DXL Python Client**
 
 * [[What can you do with Open DXL?]]
-* Examples
-  * Basic
-    * [[Basic Events Example]]
-    * [[Basic Service Example]]
-  * Advanced
-    * [[Service Wrapper]]
-    * [[McAfee Threat Intelligence (TIE) Service Invoker]]
+
+**Examples**
+
+* Basic
+  * [[Basic Events Example]]
+  * [[Basic Service Example]]
+* Advanced
+  * [[Service Wrapper]]
+  * [[McAfee Threat Intelligence (TIE) Service Invoker]]
