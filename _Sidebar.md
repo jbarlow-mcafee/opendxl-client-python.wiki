@@ -1,7 +1,7 @@
 [[Home]]
 
-**DXL Overview**
-* [[Data Exchange Layer (DXL) Overview]]
+**Data Exchange Layer (DXL) Overview**
+* [[Overview|Data Exchange Layer (DXL) Overview]]
 * [[Architecture|Data Exchange Layer Architecture]]
 * [[Features|Data Exchange Layer Features]]
 * [[Integration Types|Data Exchange Layer Integration Types]]
