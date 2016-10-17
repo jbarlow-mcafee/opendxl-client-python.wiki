@@ -1,4 +1,4 @@
-[[Home|Open DXL Python Client]]
+[[Home]]
 
 **Overview**
 * [[Data Exchange Layer (DXL) Overview]]
