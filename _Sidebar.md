@@ -8,7 +8,7 @@
 
 **Open DXL Python Client**
 
-* [[What can you do with OpenDXL?]]
+* [[What can you do with Open DXL?]]
 
 **Examples**
 * Basic
