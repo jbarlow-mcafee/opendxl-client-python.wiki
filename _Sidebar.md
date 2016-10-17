@@ -6,7 +6,7 @@
 * [[Features|Data Exchange Layer Features]]
 * [[Integration Types|Data Exchange Layer Integration Types]]
 
-**Samples**
+**Examples**
 * Basic
   * [[Basic Events Example]]
   * [[Basic Service Example]]
