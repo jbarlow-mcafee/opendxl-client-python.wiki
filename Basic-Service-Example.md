@@ -2,7 +2,7 @@ This sample demonstrates how to register a DXL service to receive `Request` mess
 
 The code for the sample is broken into two main sections.
 
-### Register Callback to Receive Events
+### Register service
 
 The first section is responsible for creating a `RequestCallback` that will be invoked for a specific topic associated with the service. The callback will send back a `Response` message with a payload of pong for any `Request` messages that are received.
 
@@ -37,36 +37,29 @@ info.add_topic(SERVICE_TOPIC, MyRequestCallback())
 client.register_service_sync(info, 10)
 ```
 
-### Send Events
+### Invoke Service
 
-The second section sends a set amount of Event messages via the `send_event()` method of the `DxlClient`.
+The second section sends a `Request` message to the service that contains a payload of ping via the `sync_request()` method of the `DxlClient`.
 
-It then waits for all of the events to be received by the `EventCallback` that was previously registered.
+The payloads of the `Request` and `Response` messages are printed.
 
 ```python
 #
-# Send events
+# Invoke the service (send a request)
 #
 
-# Record the start time
-start = time.time()
+# Create the request message
+req = Request(SERVICE_TOPIC)
 
-# Loop and send the events
-for event_id in range(TOTAL_EVENTS):
-    # Create the event
-    event = Event(EVENT_TOPIC)
-    # Set the payload
-    event.payload = str(event_id).encode()
-    # Send the event
-    client.send_event(event)
+# Populate the request payload
+req.payload = "ping".encode()
 
-# Wait until all events have been received
-with event_count_condition:
-    while event_count[0] < TOTAL_EVENTS:
-        event_count_condition.wait()
+# Send the request and wait for a response (synchronous)
+res = client.sync_request(req)
 
-# Print the elapsed time
-print "Elapsed time (ms): " + str((time.time() - start) * 1000)
+# Extract information from the response (if an error did not occur)
+if res.message_type != Message.MESSAGE_TYPE_ERROR:
+    print "Client received response payload: " + res.payload.decode()
 ```
 
 ### Output
@@ -74,20 +67,6 @@ print "Elapsed time (ms): " + str((time.time() - start) * 1000)
 The output should appear similar to the following:
 
 ```python
-Received event: 0
-Received event: 1
-Received event: 2
-Received event: 3
-Received event: 4
-Received event: 5
-
-...
-
-Received event: 994
-Received event: 995
-Received event: 996
-Received event: 997
-Received event: 998
-Received event: 999
-Elapsed time (ms): 441.999912262
+Service received request payload: ping
+Client received response payload: pong
 ```
