@@ -13,7 +13,7 @@ Common use cases that leverage event subscriber integrations include:
 
   A client listens for a particular set of events. Once an event is received an orchestration work flow is initiated.
 
-  For example, a security product detects that a particular endpoint is sending data to a known “command and control”      target and as a reaction sends an event to the DXL fabric. A client listening for the particular event initiates an   orchestration work flow that triggers a remediation process utilizing other products available on the fabric.
+  For example, a security product detects that a particular endpoint is sending data to a known "command and control"      target and as a reaction sends an event to the DXL fabric. A client listening for the particular event initiates an   orchestration work flow that triggers a remediation process utilizing other products available on the fabric.
 
 ### Service invoker
 
