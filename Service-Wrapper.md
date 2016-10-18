@@ -51,7 +51,8 @@ with DxlClient(config) as client:
             except Exception as ex:
                 print str(ex)
                 # Send error response
-                client.send_response(ErrorResponse(request, error_message=str(ex).encode()))
+                client.send_response(
+                    ErrorResponse(request, error_message=str(ex).encode()))
 
     # Create service registration object
     info = ServiceRegistrationInfo(client, SERVICE_NAME)
@@ -59,7 +60,7 @@ with DxlClient(config) as client:
     # Add a topic for the service to respond to
     info.add_topic(SERVICE_CURRENT_WEATHER_TOPIC, CurrentWeatherCallback())
 
-    # Register the service with the fabric (wait up to 10 seconds for registration to complete)
+    # Register the service with the fabric (wait up to 10 seconds for registration)
     client.register_service_sync(info, 10)
 
     logger.info("Weather service is running...")
