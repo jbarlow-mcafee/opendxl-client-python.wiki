@@ -23,7 +23,7 @@ Common use cases that leverage service invocation integrations include:
 
 * Data Collection
 
-  Security services are invoked over the DXL fabric to query information in real-time (running-processes, etc.) or for forensics-based analysis.
+  Security services are invoked over the DXL fabric to query information in real-time (currently running-processes on endpoints, etc.) or for forensics-based analysis.
 
 * Orchestration
 
