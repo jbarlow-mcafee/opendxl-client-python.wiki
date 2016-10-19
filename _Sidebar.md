@@ -19,4 +19,4 @@
   * [[Basic Service Example]]
 * Advanced
   * [[Service Wrapper]]
-  * [[McAfee Threat Intelligence (TIE) Service Invoker]]
+ 
