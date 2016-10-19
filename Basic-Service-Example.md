@@ -33,7 +33,7 @@ info = ServiceRegistrationInfo(client, "myService")
 # Add a topic for the service to respond to
 info.add_topic(SERVICE_TOPIC, MyRequestCallback())
 
-# Register the service with the fabric (wait up to 10 seconds for registration to complete)
+# Register the service with the fabric (wait up to 10 seconds for registration)
 client.register_service_sync(info, 10)
 ```
 
