@@ -1,7 +1,5 @@
 # Open DXL Python Client
 
-## Documentation
-
 See the navigation bar on the right for an overview of the Data Exchange Layer (DXL), the Open DXL Python client, and examples.
 
 ## Installation
