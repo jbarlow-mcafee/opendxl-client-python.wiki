@@ -1,10 +1,10 @@
-# Open DXL Python Client
+# OpenDXL Python Client
 
-See the navigation bar on the right for an overview of the Data Exchange Layer (DXL), the Open DXL Python client, and examples.
+See the navigation bar on the right for an overview of the Data Exchange Layer (DXL), the OpenDXL Python client, and examples.
 
 ## Installation
 
-To start using the Open DXL Python client:
+To start using the OpenDXL Python client:
 
 * Download the [Latest Release](https://github.com/opendxl/opendxl-client-python/releases/latest)
 * Extract the release .zip file
