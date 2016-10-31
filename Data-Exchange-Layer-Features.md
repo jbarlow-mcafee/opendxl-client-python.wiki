@@ -29,7 +29,7 @@ DXL Supports two different models of communication. A service-based model with p
 
   The DXL fabric also allows for event-based communication. This model is typically referred to as “publish/subscribe” wherein clients register interest by subscribing to a particular topic and publishers periodically send events to that topic. The event is delivered by the DXL fabric to all of the currently subscribed clients for the topic. Therefore, a single event sent can reach multiple clients (one-to-many). It is important to note that in this model the client passively receives events when they are sent by a publisher.
 
-  For example, Advanced Threat Defense (ATD) servers send events to the topic `/mcafee/event/atd/file/report` when they have successfully determined the reputation for a file. Any clients currently subscribed to this topic will receive the report (Threat Intelligence Exchange Server and the Enterprise Security Manager currently subscribe to this topic).
+  For example, McAfee Advanced Threat Defense (ATD) servers send events to the topic `/mcafee/event/atd/file/report` when they have successfully determined the reputation for a file. Any clients currently subscribed to this topic will receive the report.
 
 ## Secure Communication
 Communication over the DXL fabric is secured via TLS version 1.2 and PKI mutual authentication.
