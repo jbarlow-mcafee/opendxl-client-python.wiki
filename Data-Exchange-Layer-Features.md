@@ -35,5 +35,3 @@ DXL Supports two different models of communication. A service-based model with p
 Communication over the DXL fabric is secured via TLS version 1.2 and PKI mutual authentication.
 
 The fabric also supports topic-level authorization wherein individual topics can be restricted in terms of which clients can publish messages to and which clients can receive messages on a particular topic.
-
-For example, the DXL clients embedded in the Threat Intelligence Exchange servers are the only ones authorized to publish reputation change events to the topic `/mcafee/event/tie/file/repchange`.
