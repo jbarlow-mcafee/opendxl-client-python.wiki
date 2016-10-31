@@ -8,7 +8,7 @@ Some integration possibilities include:
 
 * **New DXL services**
 
-  Wrapping DXL services around existing product APIs (for products that are not currently DXL integrated) or developing an entirely new DXL service.
+  Wrapping DXL services around existing product APIs (for products that are not currently DXL integrated) or developing entirely new services.
 
 * **New DXL events**
 
