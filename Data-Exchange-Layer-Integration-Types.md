@@ -1,4 +1,4 @@
-Interaction with the DXL fabric is comprised of two primary roles; Information consumers and information providers.
+Interaction with the DXL fabric is comprised of information consumers and information providers.
 
 ## Consumers
 Consumers receive information over the DXL fabric via its multiple communication models.
