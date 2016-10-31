@@ -8,11 +8,11 @@ For example, if a client wanted to determine the reputation for a file, it could
 
   Connections are established from a DXL client to a DXL broker. These connections are persistent and allow for bi-   directional communication. The benefits to this style of connection include:
 
-* Firewall Friendly
+* **Firewall Friendly**
 
   Clients are responsible for establishing the connection to brokers (never from a broker to a client). Therefore, we can communicate with clients that were previously unreachable. For example, a mobile client can connect to a broker exposed in a demilitarized zone (DMZ). Since the communication is bi-directional, we can now communicate with the client from products also connected to the fabric (sending an agent wakeup for cloud ePO, etc.).
 
-* Near Real-Time Communication
+* **Near Real-Time Communication**
 
   Communication on the DXL fabric is extremely efficient because the expense of continually establishing connections is eliminated.
 
