@@ -8,7 +8,7 @@ The Data Exchange Layer (DXL) is the foundation for making the Security Connecte
 
 * **McAfee Products**
 
-  Initially DXL was used solely by [McAfee](http://mcafee.com)products.
+  Initially DXL was used solely by [McAfee](http://mcafee.com) products.
 
 * **SIA Partner Products**
 
