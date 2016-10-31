@@ -4,7 +4,7 @@ An adaptive (security) system of interconnected services that communicate and sh
 ## What is the Data Exchange Layer?
 The Data Exchange Layer (DXL) is the foundation for making the Security Connected vision a reality. It is a framework that  enables real-time security context sharing between products, to enable adaptive security, and for treating appropriately designed products as services. In short, it allows for scalable communication between anything on the DXL network ("fabric") through an easy-to-use, easy-to-manage product.
 
-## History
+## Evolution
 
 * **McAfee Products**
 
