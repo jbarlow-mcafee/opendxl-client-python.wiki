@@ -4,12 +4,12 @@ Some integration possibilities include:
 
 * **Orchestration Scripts**
   
-  TEST
+  Reacting to DXL events as they occur for the purposes of remediation, forensics, triggering of additional security scans, etc.
 
 * **New DXL services**
 
-  TEST
+  Wrapping DXL services around existing product APIs (for products that are not currently DXL integrated).
 
 * **New DXL events**
 
-  TEST
+  Firing new security-related events for the purposes of notifying DXL-enabled products or triggering orchestration scripts
