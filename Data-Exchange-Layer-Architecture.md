@@ -1,4 +1,4 @@
-The Data Exchange Layer (DXL) architecture is a publish/subscribe-based middleware that allows DXL clients to communicate with each over the message bus in near-real time.
+The Data Exchange Layer (DXL) architecture is a publish/subscribe-based middleware that allows DXL clients to communicate with each other over the message bus in near-real time.
 
 ## Broker
 Brokers are responsible for routing messages between the clients that are connected to the message bus. Brokers can be connected to each other ("bridged") to allow for redundancy, scalability, and communication across different geographical locations.
