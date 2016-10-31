@@ -1,4 +1,4 @@
-TO USE THIS:
+To use the OpenDXL Python Client the following prerequisites must be satisfied:
 
 * DXL Brokers (3.0.1 or later) deployed within an ePO managed environment
 * DXL Extensions (3.0.1 or later)
