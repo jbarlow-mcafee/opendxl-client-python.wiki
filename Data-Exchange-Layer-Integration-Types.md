@@ -9,7 +9,7 @@ An event-based consumer subscribes to topics and passively receives events from 
 
 Common use cases that leverage event subscriber integrations include:
 
-* Orchestration
+* **Orchestration**
 
   A client listens for a particular set of events. Once an event is received an orchestration work flow is initiated.
 
@@ -21,11 +21,11 @@ Common use cases that leverage event subscriber integrations include:
 
 Common use cases that leverage service invocation integrations include:
 
-* Data Collection
+* **Data Collection**
 
   Security services are invoked over the DXL fabric to query information in real-time (currently running-processes on endpoints, etc.) or for forensics-based analysis.
 
-* Orchestration
+* **Orchestration**
 
   As part of an orchestration work flow various security services are invoked for the purpose of data collection, analytics, and remediation.
 
@@ -38,11 +38,11 @@ A client that periodically publishes events to specific topics on the DXL fabric
 
 Common use cases that leverage event publisher integrations include:
 
-* Threat Events
+* **Threat Events**
 
   Events are sent to the fabric to indicate the presence of a threat. For example, malware is detected on a particular endpoint.
 
-* Informational Events
+* **Informational Events**
 
   Events are sent to the fabric to announce a particular piece of information. For example, a new vulnerability has been published, a user logged into a system, etc.
 
@@ -52,10 +52,10 @@ A client that registers a service with the DXL fabric. A service is comprised of
 
 Common service integration models include:
 
-* Native service
+* **Native service**
 
   A service is developed with a native DXL fabric integration. For example McAfee Threat Intelligence Exchange (TIE) natively supports communication with DXL fabrics.
 
-* Wrapped service
+* **Wrapped service**
 
   A DXL service wrapper is created that delegates invocations to an existing service’s API/SDK. For example, a security service that exposes a REST-based API can be easily wrapped by a DXL service wrapper to provides its functionality on the DXL fabric.
