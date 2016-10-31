@@ -13,3 +13,5 @@ Some integration possibilities include:
 * **New DXL events**
 
   Firing new security-related events for the purposes of notifying DXL-enabled products or triggering orchestration scripts.
+
+See the [[Integration Types|Data Exchange Layer Integration Types]] Wiki page for more information on the types of integrations that can be developed with OpenDXL clients.
