@@ -3,7 +3,7 @@ To use the OpenDXL Python Client the following prerequisites must be satisfied:
 * DXL Brokers (3.0.1 or later) deployed within an ePO managed environment
 * DXL Extensions (3.0.1 or later)
 * Python 2.7.8 or higher installed within a Windows or Linux environment (Python 3 is not supported at this time)
-* PIP (Included with Python 2.7.9 and later) - PIP is the preferred way to install the OpenDXL Python DXL Client, but is not required (setup.py install can be used as an alternative).
+* PIP (Included with Python 2.7.9 and later) - PIP is the preferred way to install the OpenDXL Python DXL Client, but is not required (a setup.py install can be used as an alternative).
 * An OpenSSL version used by Python that supports TLSv1.2 (Version 1.0.1 or greater)
 
   To check the version of OpenSSL used by Python, open a Python shell:
