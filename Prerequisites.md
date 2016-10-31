@@ -8,21 +8,21 @@ TO USE THIS:
 
   To check the version of OpenSSL used by Python, open a Python shell:
 
-```python
+    ```python
     python
-```
+    ```
 
-  Type the following statements:
+    Type the following statements:  
 
-```python
+    ```python
     >>> import ssl
     >>> ssl.OPENSSL_VERSION
-```
+    ```
 
-  The output should appear similar to the following:
+    The output should appear similar to the following:
 
-```python
+    ```python
     'OpenSSL 1.0.2a 19 Mar 2015'
-```
+    ```
 
-  The version must be 1.0.1 or greater. Unfortunately, even the latest versions of OSX (Mac) still have version 0.9.8 installed. If you wish to use the Python SDK with OSX, one possible workaround is to use a third party package manager (such as Brew) to install a compatible Python and OpenSSL version.
+    The version must be 1.0.1 or greater. Unfortunately, even the latest versions of OSX (Mac) still have version 0.9.8 installed. If you wish to use the Python SDK with OSX, one possible workaround is to use a third party package manager (such as Brew) to install a compatible Python and OpenSSL version.
