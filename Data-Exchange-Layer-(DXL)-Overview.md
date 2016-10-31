@@ -18,4 +18,4 @@ DXL has expanded over time to allow an increasing number of products to integrat
 
 * **OpenDXL**
   
-  OpenDXL allows for anyone to develop (and share) integrations with the DXL fabric using the "OpenDXL" clients. 
+  OpenDXL allows anyone to develop (and share) integrations with the DXL fabric using the "OpenDXL" clients. 
