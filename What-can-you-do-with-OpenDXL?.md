@@ -12,4 +12,4 @@ Some integration possibilities include:
 
 * **New DXL events**
 
-  Firing new security-related events for the purposes of notifying DXL-enabled products or triggering orchestration scripts
+  Firing new security-related events for the purposes of notifying DXL-enabled products or triggering orchestration scripts.
