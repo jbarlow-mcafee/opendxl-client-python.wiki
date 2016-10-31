@@ -11,7 +11,8 @@ TO USE THIS:
 ```python
     python
 ```
-    Type the following statements:
+
+  Type the following statements:
 
 ```python
     >>> import ssl
