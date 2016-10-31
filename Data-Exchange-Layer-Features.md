@@ -23,7 +23,7 @@ DXL Supports two different models of communication. A service-based model with p
 
   The DXL fabric allows for “services” to be registered and exposed that respond to requests sent by invoking clients. This communication is point-to-point (one-to-one), meaning the communication is solely between an invoking client and the service that is being invoked. It is important to note that in this model the client actively invokes the service by sending it requests.
 
-  For example, the Threat Intelligence Exchange service is exposed via DXL allowing for DXL clients to request reputations for files and certificates.
+  For example, the McAfee Threat Intelligence Exchange (TIE) service is exposed via DXL allowing for DXL clients to request reputations for files and certificates.
 
 * **Event-based**
 
