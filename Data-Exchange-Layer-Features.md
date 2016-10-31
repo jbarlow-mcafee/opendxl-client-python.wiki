@@ -19,13 +19,13 @@ For example, if a client wanted to determine the reputation for a file, it could
 ## Multiple communication models
 DXL Supports two different models of communication. A service-based model with point-to-point (request/response) communication and a publish/subscribe event-based model.
 
-* **Service-based**
+* **Service-based** (question and answer)
 
   The DXL fabric allows for “services” to be registered and exposed that respond to requests sent by invoking clients. This communication is point-to-point (one-to-one), meaning the communication is solely between an invoking client and the service that is being invoked. It is important to note that in this model the client actively invokes the service by sending it requests.
 
   For example, the McAfee Threat Intelligence Exchange (TIE) service is exposed via DXL allowing for DXL clients to request reputations for files and certificates.
 
-* **Event-based**
+* **Event-based** (broadcast)
 
   The DXL fabric also allows for event-based communication. This model is typically referred to as “publish/subscribe” wherein clients register interest by subscribing to a particular topic and publishers periodically send events to that topic. The event is delivered by the DXL fabric to all of the currently subscribed clients for the topic. Therefore, a single event sent can reach multiple clients (one-to-many). It is important to note that in this model the client passively receives events when they are sent by a publisher.
 
