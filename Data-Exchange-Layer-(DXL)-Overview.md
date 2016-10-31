@@ -6,7 +6,7 @@ The Data Exchange Layer (DXL) is the foundation for making the Security Connecte
 
 ## Evolution
 
-DXL has evolved from an internal McAfee only solution to a 
+DXL has expanded over time to allow an increasing number of products to integrate with the fabric.
 
 * **McAfee Products**
 
