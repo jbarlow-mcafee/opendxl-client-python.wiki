@@ -17,3 +17,5 @@ DXL has expanded over time to allow an increasing number of products to integrat
   The next step in the DXL evolution was to provide the opportunity for [Security Innovation Alliance](http://www.mcafee.com/us/partners/security-innovation-alliance/index.aspx) (SIA) partner products to integrate with the fabric.  
 
 * **OpenDXL**
+  
+  OpenDXL allows for anyone to integrate with the DXL fabric using the "OpenDXL" clients. T
