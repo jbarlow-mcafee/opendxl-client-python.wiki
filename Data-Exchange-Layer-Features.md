@@ -6,7 +6,7 @@ For example, if a client wanted to determine the reputation for a file, it could
 
 ## Persistent Connection
 
-  Connections are established from a DXL client to a DXL broker. These connections are persistent and allow for bi-   directional communication. The benefits to this style of connection include:
+  Connections are established from a DXL client to a DXL broker. These connections are persistent and allow for bi-directional communication. The benefits to this style of connection include:
 
 * **Firewall Friendly**
 
