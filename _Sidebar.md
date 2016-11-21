@@ -17,8 +17,8 @@
 
 * [Client](https://opendxl.github.io/opendxl-client-python/pydoc/dxlclient.client.html)
   * [Configuration] (https://opendxl.github.io/opendxl-client-python/pydoc/dxlclient.client_config.html)
-  * [Broker](https://opendxl.github.io/opendxl-client-python/pydoc/dxlclient.broker.html)
-  * [Service](https://opendxl.github.io/opendxl-client-python/pydoc/)
+    * [Broker](https://opendxl.github.io/opendxl-client-python/pydoc/dxlclient.broker.html)
+  * [Service](https://opendxl.github.io/opendxl-client-python/pydoc/dxlclient.service.html)
 
 **OpenDXL Python Client Examples**
 
