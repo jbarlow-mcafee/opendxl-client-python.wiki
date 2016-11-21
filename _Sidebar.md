@@ -16,6 +16,7 @@
 **SDK Modules**
 
 * [Client](https://opendxl.github.io/opendxl-client-python/pydoc/dxlclient.client.html)
+  * [Configuration] (https://opendxl.github.io/opendxl-client-python/pydoc/dxlclient.client_config.html)
 
 **OpenDXL Python Client Examples**
 
