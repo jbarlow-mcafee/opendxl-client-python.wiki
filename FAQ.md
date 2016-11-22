@@ -6,7 +6,7 @@
 
 **Q:** <a name="debugsamples">I am having trouble running the samples, what can I do to debug them?</a>
 
->**A:** The following steps are generally useful for debugging the client library/samples:
+>**A:** The following steps are generally useful for debugging the client/samples:
 >  * Ensure the [prerequisites for the OpenDXL Python Client](https://github.com/opendxl/opendxl-client-python/wiki/Prerequisites) have been met.
 >  * Switch from `ERROR` to `DEBUG` logging in the samples as shown below:
 >
