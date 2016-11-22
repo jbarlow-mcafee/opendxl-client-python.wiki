@@ -5,6 +5,7 @@
 * [[Architecture|Data Exchange Layer Architecture]]
 * [[Features|Data Exchange Layer Features]]
 * [[Integration Types|Data Exchange Layer Integration Types]]
+* [[FAQ]]
 
 **OpenDXL Python Client**
 
