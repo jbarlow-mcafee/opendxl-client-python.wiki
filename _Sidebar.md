@@ -5,7 +5,7 @@
 * [[Architecture|Data Exchange Layer Architecture]]
 * [[Features|Data Exchange Layer Features]]
 * [[Integration Types|Data Exchange Layer Integration Types]]
-* [[FAQ]]
+
 
 **OpenDXL Python Client**
 
@@ -13,6 +13,7 @@
 * [[Prerequisites]]
 * [Latest Release](https://github.com/opendxl/opendxl-client-python/releases/latest)
 * [SDK Documentation](https://opendxl.github.io/opendxl-client-python/pydoc)
+* [[FAQ]]
 
 **SDK Modules**
 
