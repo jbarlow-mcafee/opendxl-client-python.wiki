@@ -16,7 +16,7 @@ class MyEventCallback(EventCallback):
     def on_event(self, event):
         with event_count_condition:
             # Print the payload for the received event
-            print "Received event: " + event.payload.decode()
+            print("Received event: " + event.payload.decode())
             # Increment the count
             event_count[0] += 1
             # Notify that the count was increment
@@ -55,7 +55,7 @@ with event_count_condition:
         event_count_condition.wait()
 
 # Print the elapsed time
-print "Elapsed time (ms): " + str((time.time() - start) * 1000)
+print("Elapsed time (ms): " + str((time.time() - start) * 1000))
 ```
 
 ### Output
